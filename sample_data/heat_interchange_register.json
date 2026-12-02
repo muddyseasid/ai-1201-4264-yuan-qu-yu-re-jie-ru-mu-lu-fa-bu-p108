@@ -422,6 +422,19 @@
       "min_test_pressure": 12.0
     }
   },
+  "feedback": {
+    "command": "field-receipt-b-001",
+    "at": 20002,
+    "actor": "operator",
+    "reason": "班组试接泵站北门余热交接口现场回执",
+    "items": [
+      {
+        "ref": "replacement-b",
+        "outcome": "success",
+        "note": "试接通畅，回水压力与温度正常"
+      }
+    ]
+  },
   "restore": {
     "command": "restore-prior",
     "expected": 2,

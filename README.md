@@ -14,7 +14,9 @@ PYTHONPATH=src python3 -m heatjunction find-junction sample_data/request.json
 PYTHONPATH=src python3 -m heatjunction status
 ```
 
-`demo` 在临时库跑完初始发布、增量、降级、回滚和复查。`seed`、`publish`、`find-junction` 与 `status` 则共享 `--db` 所指的 SQLite 台账，进程重启可继续使用。首次样本发布的预期版本为 0；同一个导入命令可以重复执行。
+`demo` 在临时库跑完初始发布、增量、降级、现场回执、回滚和复查。`seed`、`publish`、`find-junction`、`feedback` 与 `status` 则共享 `--db` 所指的 SQLite 台账，进程重启可继续使用。首次样本发布的预期版本为 0；同一个导入命令可以重复执行。
+
+现场回执先由 `find-junction` 响应里的 `request`（曝光号）关联，再用 `feedback` 子命令或 `POST /api/outcomes` 提交；回执只接受原推荐列出的交接口，重试不重复计数，管段改版后旧回执自动失效，下一次仍用 `find-junction` 回查排位。完整规则见 [docs/SPEC.md](docs/SPEC.md) 与 [docs/DEPTH.md](docs/DEPTH.md) 的 RC-1..RC-8。
 
 ## 本机 API
 

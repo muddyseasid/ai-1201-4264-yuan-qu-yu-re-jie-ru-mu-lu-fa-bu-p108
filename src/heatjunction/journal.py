@@ -32,6 +32,33 @@ CREATE TABLE IF NOT EXISTS lookups (
     clue TEXT, scope TEXT NOT NULL, search_at INTEGER NOT NULL, count INTEGER NOT NULL,
     experiment TEXT, arm TEXT, outcome_epoch TEXT);
 CREATE INDEX IF NOT EXISTS conversation_latest ON lookups(actor, thread, id DESC);
+CREATE TABLE IF NOT EXISTS lookup_recommendations (
+    lookup_id INTEGER PRIMARY KEY REFERENCES lookups(id),
+    condition_key TEXT NOT NULL,
+    segment_epoch TEXT NOT NULL,
+    revision INTEGER NOT NULL,
+    refs TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS receipt_sheets (
+    command_id TEXT PRIMARY KEY,
+    fingerprint TEXT NOT NULL,
+    digest TEXT NOT NULL,
+    exposure_id INTEGER NOT NULL REFERENCES lookups(id),
+    actor TEXT NOT NULL,
+    submitted_at INTEGER NOT NULL,
+    condition_key TEXT NOT NULL,
+    segment_epoch TEXT NOT NULL,
+    revision INTEGER NOT NULL,
+    receipt TEXT NOT NULL,
+    stored_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS receipt_entries (
+    receipt_id TEXT NOT NULL REFERENCES receipt_sheets(command_id),
+    position INTEGER NOT NULL,
+    ref TEXT NOT NULL,
+    outcome TEXT NOT NULL CHECK (outcome IN ('success','failure')),
+    detail TEXT,
+    PRIMARY KEY (receipt_id, position));
+CREATE INDEX IF NOT EXISTS receipt_entry_ref ON receipt_entries(ref);
+CREATE INDEX IF NOT EXISTS receipt_condition_epoch ON receipt_sheets(condition_key, segment_epoch);
 
 
 
@@ -161,3 +188,53 @@ class TransferRegister:
                             (demand.actor, revision, demand.thread, clue if demand.thread else None, demand.scope,
                              demand.at, results, experiment, arm, epoch))
         return cursor.lastrowid
+
+    @staticmethod
+    def save_recommendation_snapshot(db, lookup_id, condition_key, segment_epoch, revision, refs):
+        db.execute('''INSERT OR REPLACE INTO lookup_recommendations
+                      (lookup_id, condition_key, segment_epoch, revision, refs)
+                      VALUES (?,?,?,?,?)''',
+                   (lookup_id, condition_key, segment_epoch, revision, encode(list(refs))))
+
+    @staticmethod
+    def recommendation_snapshot(db, lookup_id):
+        return db.execute('SELECT * FROM lookup_recommendations WHERE lookup_id=?', (lookup_id,)).fetchone()
+
+    @staticmethod
+    def receipt_command(db, command_id):
+        row = db.execute('SELECT digest, receipt FROM receipt_sheets WHERE command_id=?', (command_id,)).fetchone()
+        return (row['digest'], json.loads(row['receipt'])) if row else None
+
+    @staticmethod
+    def insert_receipt_sheet(db, sheet, snapshot, receipt, stored_at):
+        db.execute('''INSERT INTO receipt_sheets
+                      (command_id, fingerprint, digest, exposure_id, actor, submitted_at,
+                       condition_key, segment_epoch, revision, receipt, stored_at)
+                      VALUES (?,?,?,?,?,?,?,?,?,?,?)''',
+                   (sheet.command, sheet.fingerprint, sheet.digest, sheet.exposure, sheet.actor, sheet.at,
+                    snapshot['condition_key'], snapshot['segment_epoch'], snapshot['revision'],
+                    encode(receipt), stored_at))
+        db.executemany('''INSERT INTO receipt_entries(receipt_id, position, ref, outcome, detail)
+                          VALUES (?,?,?,?,?)''',
+                       [(sheet.command, position, entry.ref, entry.outcome, entry.detail)
+                        for position, entry in enumerate(sheet.entries, 1)])
+
+    @staticmethod
+    def receipt_history(db, condition_key, segment_epoch):
+        rows = db.execute('''
+            SELECT e.ref AS ref,
+                   SUM(CASE WHEN e.outcome = 'success' THEN 1 ELSE 0 END) AS successes,
+                   SUM(CASE WHEN e.outcome = 'failure' THEN 1 ELSE 0 END) AS failures,
+                   COUNT(*) AS trials
+            FROM receipt_entries e
+            JOIN receipt_sheets s ON s.command_id = e.receipt_id
+            WHERE s.condition_key = ? AND s.segment_epoch = ?
+            GROUP BY e.ref''', (condition_key, segment_epoch)).fetchall()
+        return {row['ref']: {'success': int(row['successes'] or 0),
+                             'failure': int(row['failures'] or 0),
+                             'trials': int(row['trials'] or 0)} for row in rows}
+
+    @staticmethod
+    def receipt_count(db):
+        return db.execute('SELECT COUNT(*) FROM receipt_sheets').fetchone()[0]
+

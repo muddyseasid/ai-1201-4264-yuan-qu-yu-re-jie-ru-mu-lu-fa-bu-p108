@@ -43,7 +43,7 @@ def finalize(frame, proof, delivered):
     publication_record(frame)
 
 
-RESULT_KEYS = ('manifold', 'transfer_path', 'operating_slack', 'itinerary', 'recall', 'criteria', 'source_trace')
+RESULT_KEYS = ('manifold', 'transfer_path', 'operating_slack', 'itinerary', 'recall', 'criteria', 'source_trace', 'field_receipt')
 
 
 def result_record(entry, frame):

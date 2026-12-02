@@ -14,7 +14,7 @@ from .schema import ContractError
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLES = ROOT / 'sample_data' / 'heat_interchange_register.json'
 LOOKUP = 'find-junction'
-EXPERIMENT = False
+EXPERIMENT = True
 
 
 def read_input(path):
@@ -32,7 +32,7 @@ def trace_case(desk, sample):
     normal = desk.lookup(sample['demand'])
     damaged = desk.publish(sample['change'])
     degraded = desk.lookup(sample['degraded'])
-    if EXPERIMENT:
+    if EXPERIMENT and sample.get('feedback'):
         observation = sample['feedback'] | {'exposure': degraded['request']}
         outcome = desk.feedback(observation)
     else:

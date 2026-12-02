@@ -15,7 +15,7 @@ from .schema import ContractError, encode, key
 BODY_LIMIT = 512 * 1024
 LOOKUP_ROUTE = '/api/find-junction'
 EXPOSURE_ROUTE = '/api/outcomes'
-EXPERIMENT = False
+EXPERIMENT = True
 ROUTES = [
     ('GET', '/healthz', 'open'), ('GET', '/routes', 'open'), ('GET', '/api/status', 'publisher'),
     ('POST', '/api/releases', 'publisher'), ('POST', LOOKUP_ROUTE, 'reader'),

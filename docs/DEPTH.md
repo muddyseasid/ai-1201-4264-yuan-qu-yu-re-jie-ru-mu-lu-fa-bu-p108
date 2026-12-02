@@ -11,6 +11,20 @@
 | M5 supply_window | 供热窗口容得下完整换热任务 | `supply_window.service` | `src/heatjunction/supply_window/decisions.py` `src/heatjunction/supply_window/contracts.py` | `tests/test_supply_window.py` |
 | M6 closure_notices | 撤站现场公告覆盖掉历史目录 | `closure_notices.service` | `src/heatjunction/closure_notices/decisions.py` `src/heatjunction/closure_notices/contracts.py` | `tests/test_closure_notices.py` |
 | M7 junction_dispatch | 按交付门槛生成业务动作，附参考数据和诊断。 | `junction_dispatch.service` | `src/heatjunction/junction_dispatch/publication.py` `src/heatjunction/junction_dispatch/contracts.py` | `tests/test_junction_dispatch.py` |
+| M8 field_receipts | 班组试接后提交现场回执；同工况累计历史以平滑票影响下一次排位。 | `ExchangeDesk.feedback`、`POST /api/outcomes`、`python -m heatjunction feedback` | `src/heatjunction/field_receipts/contracts.py` `src/heatjunction/field_receipts/ranking.py` `src/heatjunction/field_receipts/service.py` `src/heatjunction/journal.py` | `tests/test_field_receipt_rules.py` |
+
+## 现场回执边界回归（M8）
+
+| 编号 | 业务边界 | 处理位置 | 测试 |
+|---|---|---|---|
+| RC-1 | 回执入账后，用原检索入口 `find-junction` 回查，回执票进入 `signals.field_receipts` 与总分并可改变排位。 | `src/heatjunction/desk.py` `lookup` / `field_receipts/ranking.py` | `tests/test_field_receipt_rules.py::ReceiptRankingRules::test_receipt_influences_next_ranking_through_original_entry` |
+| RC-2 | 刚试接失败的站只得到有界负票，不会被重新顶到第一。 | `field_receipts/ranking.py::history_adjustment` | `...::test_just_failed_station_is_not_promoted_back_to_first` |
+| RC-3 | 累计多次接通、仅一次失手的站仍保持正票与前列，不被一次失败压到末尾。 | Beta(1,1) 平滑：`(s+1)/(s+f+2)` | `...::test_many_prior_successes_survive_one_later_failure` |
+| RC-4 | 回执填报原推荐（曝光结果）未列出的交接口时，整张回执拒收且零落账，错误码 `receipt_junction_not_listed`。 | `field_receipts/service.py::submit` | `...::test_receipt_with_unlisted_junction_rejects_whole_sheet` |
+| RC-5 | 同一命令同内容重试返回原回执（`replayed=true`）且排序不重复计入；同命令不同内容返回 `feedback_conflict`（HTTP 409）；不同命令视为不同回执、分别累计。 | `journal.py` `receipt_sheets` / `field_receipts/service.py` | `...::test_retrying_same_receipt_counts_once` |
+| RC-6 | 目录改版更换接入管段（`pipe_transfers` profile 版本变化）后，旧 `pipe-segment:<version>` 纪元回执被隔离；新推荐按新管段路径出单，旧回执保留审计。 | `desk.py` `lookup` / `journal.receipt_history` | `...::test_pipe_segment_revision_invalidates_old_receipts` |
+| RC-7 | 回执按工况指纹（规范化 query + scope + facts，不含回放时钟 `at`）隔离；时钟不同但工况相同仍生效。 | `field_receipts/contracts.py::condition_key` | `...::test_receipts_are_scoped_to_same_working_conditions` |
+| RC-8 | HTTP 入口鉴权、路由清单、400/401/409 状态码与 CLI `feedback` 子命令重放。 | `gateway.py` `EXPOSURE_ROUTE` / `cli.py` | `tests/test_field_receipt_rules.py::TestOutcomesHttpEntry`、`TestFeedbackCliEntry` |
 
 ## 边界回归
 
