@@ -1,0 +1,15 @@
+{
+  "query": "回水立管 余热 40 千瓦",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "heat_kw": 40,
+    "return_from": "return-riser",
+    "dispatch_at": 20009,
+    "minimum_rated_kw": 30.0,
+    "transfer_loss_limit": 6.0,
+    "min_test_pressure": 12.0
+  }
+}

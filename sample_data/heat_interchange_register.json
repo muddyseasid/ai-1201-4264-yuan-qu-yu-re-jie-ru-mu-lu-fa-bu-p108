@@ -1,0 +1,446 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "junction_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "回水立管",
+          "expansions": [
+            "交接口"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "千瓦",
+          "expansions": [
+            "return-flow"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "exchange_directory": [
+        {
+          "ref": "replacement-a",
+          "label": "东环换热交接口",
+          "group": "north",
+          "field": "交接口 换热。回水立管 余热 40 千瓦。",
+          "keywords": [
+            "交接口",
+            "换热",
+            "return-flow"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "manifold": "return-riser",
+          "available_kw": 108.0,
+          "available_from": 19986,
+          "available_to": 20054,
+          "rated_kw": 30.0,
+          "coupling_span": 18.0,
+          "tariff_level": 8.0,
+          "manifold_loss": 6.0,
+          "return_depth": 10.0,
+          "water_velocity": 3.0,
+          "transfer_energy": 55.0,
+          "commissioning_kw": 45.0,
+          "test_pressure": 12.0,
+          "valve_temperature": 36.0,
+          "backflow_ratio": 7.0,
+          "shift_minutes": 25.0,
+          "setup_delay": 12.0,
+          "supply_drift": 5.0,
+          "capacity_slack": 16.0,
+          "notices_age": 5.0,
+          "isolation_distance": 8.0,
+          "open_voters": 1.0,
+          "clean_return_min": 6.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "泵站北门余热交接口",
+          "group": "south",
+          "field": "换热 return-flow。工作登记更新后生效。",
+          "keywords": [
+            "交接口",
+            "换热"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "manifold": "exchange-b",
+          "available_kw": 120,
+          "available_from": 20003,
+          "available_to": 20094,
+          "rated_kw": 37.0,
+          "coupling_span": 15.5,
+          "tariff_level": 7.0,
+          "manifold_loss": 5.0,
+          "return_depth": 11.75,
+          "water_velocity": 2.5,
+          "transfer_energy": 63.75,
+          "commissioning_kw": 54.0,
+          "test_pressure": 13.75,
+          "valve_temperature": 31.5,
+          "backflow_ratio": 6.0,
+          "shift_minutes": 29.75,
+          "setup_delay": 9.75,
+          "supply_drift": 3.75,
+          "capacity_slack": 18.25,
+          "notices_age": 4.0,
+          "isolation_distance": 9.5,
+          "open_voters": 2.0,
+          "clean_return_min": 7.0
+        },
+        {
+          "ref": "replacement-c",
+          "label": "试供区热回收支管",
+          "group": "north",
+          "field": "交接口 换热。回水立管 余热 40 千瓦。",
+          "keywords": [
+            "交接口",
+            "换热"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "manifold": "exchange-b-branch",
+          "available_kw": 79.2,
+          "available_from": 19980,
+          "available_to": 20023,
+          "rated_kw": 23.0,
+          "coupling_span": 20.5,
+          "tariff_level": 9.0,
+          "manifold_loss": 7.0,
+          "return_depth": 8.25,
+          "water_velocity": 3.5,
+          "transfer_energy": 46.25,
+          "commissioning_kw": 36.0,
+          "test_pressure": 10.25,
+          "valve_temperature": 40.5,
+          "backflow_ratio": 8.0,
+          "shift_minutes": 20.25,
+          "setup_delay": 14.25,
+          "supply_drift": 6.25,
+          "capacity_slack": 13.75,
+          "notices_age": 6.0,
+          "isolation_distance": 6.5,
+          "open_voters": 0.0,
+          "clean_return_min": 5.0
+        },
+        {
+          "ref": "replacement-d",
+          "label": "已停用南区回水口",
+          "group": "south",
+          "field": "换热 return-flow。工作登记更新后生效。",
+          "keywords": [
+            "交接口",
+            "换热"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "manifold": "exchange-b-retired",
+          "available_kw": 79.2,
+          "available_from": 20090,
+          "available_to": 20120,
+          "rated_kw": 51.0,
+          "coupling_span": 38.0,
+          "tariff_level": 10,
+          "manifold_loss": 9.0,
+          "return_depth": 15.25,
+          "water_velocity": 7.0,
+          "transfer_energy": 81.25,
+          "commissioning_kw": 72.0,
+          "test_pressure": 17.25,
+          "valve_temperature": 49.5,
+          "backflow_ratio": 10.0,
+          "shift_minutes": 39.25,
+          "setup_delay": 18.75,
+          "supply_drift": 8.75,
+          "capacity_slack": 22.75,
+          "notices_age": 7.0,
+          "isolation_distance": 12.5,
+          "open_voters": 2.0,
+          "clean_return_min": 9.0
+        }
+      ],
+      "pipe_transfers": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "return-riser",
+          "target": "exchange-b",
+          "cost": 2,
+          "cap": 6
+        },
+        {
+          "ref": "branch-via",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "exchange-b",
+          "target": "exchange-b-branch",
+          "cost": 1,
+          "cap": 6
+        },
+        {
+          "ref": "obsolete-turn",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "return-riser",
+          "target": "exchange-b-retired",
+          "cost": 1,
+          "cap": 6,
+          "ends": 20000
+        }
+      ],
+      "commission_checks": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "low": 8,
+          "high": 120,
+          "margin": 0.1
+        }
+      ],
+      "supply_window": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "start_field": "available_from",
+          "end_field": "available_to",
+          "span": 12,
+          "cutoff": 15
+        }
+      ],
+      "closure_notices": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "target": "replacement-a",
+          "mode": "deny",
+          "why": "isolation_notice",
+          "ends": 20000
+        }
+      ],
+      "junction_dispatch": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "回水立管 余热 40 千瓦",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "heat_kw": 40,
+      "return_from": "return-riser",
+      "dispatch_at": 20009,
+      "minimum_rated_kw": 30.0,
+      "transfer_loss_limit": 6.0,
+      "min_test_pressure": 12.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "交接口重命名与物理撤站同时生效",
+    "operations": {
+      "junction_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "回水立管",
+          "expansions": [
+            "换热",
+            "return-flow"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "exchange_directory": [
+        {
+          "ref": "replacement-b",
+          "label": "泵站北门余热交接口",
+          "group": "south",
+          "field": "换热 return-flow。工作登记更新后生效。",
+          "keywords": [
+            "交接口",
+            "换热"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "manifold": "exchange-b",
+          "available_kw": 120,
+          "available_from": 20003,
+          "available_to": 20094,
+          "coupling_span": 15.5,
+          "tariff_level": 7.0,
+          "return_depth": 11.75,
+          "water_velocity": 2.5,
+          "transfer_energy": 63.75,
+          "test_pressure": 13.75,
+          "valve_temperature": 31.5,
+          "backflow_ratio": 6.0,
+          "shift_minutes": 29.75,
+          "setup_delay": 9.75,
+          "supply_drift": 3.75,
+          "capacity_slack": 18.25,
+          "notices_age": 4.0,
+          "isolation_distance": 9.5,
+          "open_voters": 2.0,
+          "clean_return_min": 7.0,
+          "commission_sheet": {
+            "meter_batch": "HXJ-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "HXJ:rated-kw": {
+                "unit": "W",
+                "quantity": 37000.0
+              },
+              "HXJ:manifold-loss": {
+                "unit": "Pa",
+                "quantity": 5000.0
+              },
+              "HXJ:commissioning-kw": {
+                "unit": "W",
+                "quantity": 54000.0
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "泵站北门余热交接口",
+          "group": "south",
+          "field": "换热 return-flow。工作登记更新后生效。",
+          "keywords": [
+            "交接口",
+            "换热"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "manifold": "exchange-b",
+          "available_kw": 120,
+          "available_from": 20003,
+          "available_to": 20094,
+          "coupling_span": 15.5,
+          "tariff_level": 7.0,
+          "return_depth": 11.75,
+          "water_velocity": 2.5,
+          "transfer_energy": 63.75,
+          "test_pressure": 13.75,
+          "valve_temperature": 31.5,
+          "backflow_ratio": 6.0,
+          "shift_minutes": 29.75,
+          "setup_delay": 9.75,
+          "supply_drift": 3.75,
+          "capacity_slack": 18.25,
+          "notices_age": 4.0,
+          "isolation_distance": 9.5,
+          "open_voters": 2.0,
+          "clean_return_min": 7.0,
+          "commission_sheet": {
+            "meter_batch": "HXJ-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "HXJ:rated-kw": {
+                "unit": "unknown-scale-HXJ",
+                "quantity": 1
+              },
+              "HXJ:manifold-loss": {
+                "unit": "Pa",
+                "quantity": 5000.0
+              },
+              "HXJ:commissioning-kw": {
+                "unit": "W",
+                "quantity": 54000.0
+              }
+            }
+          }
+        }
+      ],
+      "junction_dispatch": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "回水立管 余热 40 千瓦",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "heat_kw": 40,
+      "return_from": "return-riser",
+      "dispatch_at": 20009,
+      "minimum_rated_kw": 30.0,
+      "transfer_loss_limit": 6.0,
+      "min_test_pressure": 12.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "回水立管 余热 40 千瓦",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "heat_kw": 40,
+      "return_from": "return-riser",
+      "dispatch_at": 20009,
+      "minimum_rated_kw": 30.0,
+      "transfer_loss_limit": 6.0,
+      "min_test_pressure": 12.0
+    }
+  }
+}
